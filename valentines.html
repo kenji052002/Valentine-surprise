@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Surprise</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2;
+            margin: 0;
+            padding: 50px;
+            overflow: hidden;
+        }
+        .question {
+            font-size: 2em;
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #no {
+            background-color: #ccc;
+            color: #333;
+            position: relative;
+        }
+        #no:hover {
+            /* Randomly move the button on hover */
+            transform: translateX(calc(var(--random-x) * 100px)) translateY(calc(var(--random-y) * 100px));
+        }
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            z-index: 10;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #ff1493;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .gif {
+            width: 300px;
+            height: auto;
+            margin: 20px;
+        }
+        .message {
+            font-size: 2em;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div id="question-container">
+        <h1 class="question">Will you be my Valentine?</h1>
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    
+    <div id="celebration" class="celebration">
+        <div class="message">Excellent Choice bebu! 💖</div>
+        <img src="https://media.giphy.com/media/3o7TKz9bX9v8Z8Z8Z8/giphy.gif" alt="Cute celebration GIF" class="gif">
+        <!-- Add more hearts dynamically via JS -->
+    </div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const questionContainer = document.getElementById('question-container');
+        const celebration = document.getElementById('celebration');
+
+        // Make the No button dodge on hover
+        noButton.addEventListener('mouseover', () => {
+            const randomX = Math.random() * 2 - 1; // Random between -1 and 1
+            const randomY = Math.random() * 2 - 1;
+            noButton.style.setProperty('--random-x', randomX);
+            noButton.style.setProperty('--random-y', randomY);
+        });
+
+        // Handle Yes click
+        yesButton.addEventListener('click', () => {
+            questionContainer.style.display = 'none';
+            celebration.style.display = 'flex';
+            
+            // Add floating hearts
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                celebration.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => heart.remove(), 3000);
+            }
+        });
+    </script>
+</body>
+</html>
